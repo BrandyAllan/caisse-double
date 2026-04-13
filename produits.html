@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produits</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="products">
+  <div class="container">
+    <header class="topbar themed-topbar">
+      <div class="brand-row">
+        <img id="standLogo" class="header-logo" alt="Logo stand" />
+        <div>
+          <p class="eyebrow">Catalogue</p>
+          <h1 id="standTitle">Chargement du stand…</h1>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="index.html">Caisse</a>
+        <a class="nav-link" href="prep.html">Préparation</a>
+        <a class="nav-link active" href="produits.html">Produits</a>
+        <a class="nav-link" href="home.html">Changer de stand</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Ajouter / modifier facilement</h2>
+        <span id="productConnectionStatus" class="badge">Connexion…</span>
+      </div>
+
+      <form id="productForm">
+        <input type="hidden" id="productId" />
+        <div class="grid grid-2">
+          <label>
+            Nom du produit
+            <input type="text" id="productName" required placeholder="Ex: Smoothie Mangue" />
+          </label>
+          <label>
+            Prix (Ar)
+            <input type="number" id="productPrice" min="0" step="1" required placeholder="Ex: 8000" />
+          </label>
+          <label>
+            Catégorie
+            <input type="text" id="productCategory" placeholder="Ex: Smoothie" />
+          </label>
+          <label>
+            Actif
+            <select id="productActive">
+              <option value="true">Oui</option>
+              <option value="false">Non</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Description
+          <textarea id="productDescription" rows="3" placeholder="Optionnel"></textarea>
+        </label>
+
+        <div class="inline-actions">
+          <button type="submit">Enregistrer le produit</button>
+          <button type="button" class="secondary" id="resetProductBtn">Vider le formulaire</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Produits de ce stand</h2>
+        <button type="button" class="secondary" id="refreshProductListBtn">Rafraîchir</button>
+      </div>
+      <div id="productList" class="product-admin-list"></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

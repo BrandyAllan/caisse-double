@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choix du stand</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="home-page">
+  <div class="container home-container">
+    <section class="card hero-card">
+      <p class="eyebrow">Caisse multi-stand</p>
+      <h1>Choisis ton stand</h1>
+      <p class="muted">Un seul site, deux caisses séparées, deux files de préparation séparées.</p>
+    </section>
+
+    <section class="stand-grid">
+      <button class="stand-card" data-stand="fruit-stack">
+        <img src="assets/LOGO FRUIT STACK.jpg" alt="Fruit Stack" class="stand-logo" />
+        <div>
+          <strong>Fruit Stack</strong>
+        </div>
+      </button>
+
+      <button class="stand-card korea" data-stand="korea-hanina">
+        <img src="assets/LOGO KORE HANINA.png" alt="Korea Hanina" class="stand-logo" />
+        <div>
+          <strong>Korea Hanina</strong>
+        </div>
+      </button>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-stand]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        localStorage.setItem('selected_stand_slug', btn.dataset.stand);
+        window.location.href = 'index.html';
+      });
+    });
+  </script>
+</body>
+</html>

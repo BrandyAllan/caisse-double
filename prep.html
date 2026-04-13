@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Préparation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="prep">
+  <div class="container">
+    <header class="topbar themed-topbar">
+      <div class="brand-row">
+        <img id="standLogo" class="header-logo" alt="Logo stand" />
+        <div>
+          <p class="eyebrow">Préparation</p>
+          <h1 id="standTitle">Chargement du stand…</h1>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="index.html">Caisse</a>
+        <a class="nav-link active" href="prep.html">Préparation</a>
+        <a class="nav-link" href="produits.html">Produits</a>
+        <a class="nav-link" href="home.html">Changer de stand</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>File d’attente</h2>
+        <div class="inline-actions">
+          <span id="prepConnectionStatus" class="badge">Connexion…</span>
+          <button type="button" class="secondary" id="refreshPrepBtn">Rafraîchir</button>
+        </div>
+      </div>
+      <div id="queueList" class="queue-list"></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
